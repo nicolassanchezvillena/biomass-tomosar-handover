@@ -1,0 +1,15 @@
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.env
+.venv/
+*.pyc
+stack_inventory_with_product_metadata.csv
+maap_daily_metadata/
+selected_maap_stack_download/
+data/raw/
+data/derived/
+*.tif
+*.tiff
+*.nc
+*.zip

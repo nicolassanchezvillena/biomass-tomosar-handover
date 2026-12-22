@@ -1,0 +1,20 @@
+name: biomass-handover
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - jupyterlab
+  - ipykernel
+  - numpy
+  - pandas
+  - matplotlib
+  - scipy
+  - scikit-image
+  - scikit-learn
+  - rasterio
+  - netcdf4
+  - xarray
+  - pyproj
+  - requests
+  - xmltodict
+  - earthaccess
