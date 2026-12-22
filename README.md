@@ -1,3 +1,5 @@
+> **Start here:** Download and unzip [biomass-handover.zip](biomass-handover.zip). The notebooks, data inventories, scripts and report described below are inside the archive; they are not yet separate repository files. The large radar datasets are separate.
+
 # BIOMASS TomoSAR: research handover
 
 This is a **partial, research-in-progress** handover of Nicolas's ESA BIOMASS P-band TomoSAR work. Start with [the handover report](docs/Handover%20Report.pdf) for the research questions, methods, results and limitations. The exploratory work includes beamforming, Capon processing, synthetic scatterer experiments and BIOMASS stack discovery. Jupyter notebooks are the original working format.
