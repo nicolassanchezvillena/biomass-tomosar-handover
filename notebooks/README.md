@@ -1,2 +1,3 @@
 # Notebooks
-Exploratory notebooks 0–8 are included. See the root README for setup, limitations and data requirements.
+
+The exploratory notebooks are currently in biomass-handover.zip at the repository root. Download and unpack it to access notebooks 0–8.
