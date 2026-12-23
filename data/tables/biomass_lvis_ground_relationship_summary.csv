@@ -1,0 +1,2 @@
+n_valid,correlation_lvis_vs_biomass,linear_slope_biomass_vs_lvis,linear_intercept_m,mean_offset_biomass_minus_lvis_m,median_offset_m,std_offset_m,mae_m,rmse_m,min_offset_m,max_offset_m
+2838,0.9763240908183055,0.8996187782174477,62.40434850900274,29.582160254371164,29.61240539956563,12.838946097645909,29.61507867727341,32.248143236681926,-13.944686799140698,69.35475057894024

@@ -1,0 +1,2 @@
+lut_row,lut_col,image_row_approx,image_col_approx,latitude,longitude,biomass_lut_height_m,lvis_ground_elev_m,lvis_rh98_m,lvis_rh100_m,lvis_canopy_cover,lvis_shots,beamforming_peak_z_m,omp_peak_1_z_m,omp_peak_2_z_m,omp_peak_separation_m,l1_peak_1_z_m,l1_peak_2_z_m,l1_peak_separation_m,omp_residual_norm,l1_residual_norm,l1_success
+1676,534,20109,1067,-0.5847677485292637,11.932546750047088,441.0543913448629,429.92523193359375,29.636428560529435,33.58857182094029,0.8932142811162131,14.0,-2.0,-2.0,50.0,52.0,-5.0,90.0,95.0,1.2462034280089878,0.030606152263887156,False

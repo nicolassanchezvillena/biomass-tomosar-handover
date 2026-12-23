@@ -5,10 +5,12 @@ __pycache__/
 .venv/
 *.pyc
 stack_inventory_with_product_metadata.csv
+/*.csv
 maap_daily_metadata/
 selected_maap_stack_download/
 data/raw/
 data/derived/
+/results/
 *.tif
 *.tiff
 *.nc

@@ -1,0 +1,6 @@
+,pred_bare_desert,pred_bare_salt_flat,pred_dense_tropical_forest,pred_farmland,pred_water
+true_bare_desert,30,0,0,0,0
+true_bare_salt_flat,0,20,0,0,0
+true_dense_tropical_forest,0,0,27,0,0
+true_farmland,0,0,0,26,0
+true_water,0,0,0,0,27

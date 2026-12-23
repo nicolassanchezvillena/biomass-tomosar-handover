@@ -1,3 +1,3 @@
 # Notebooks
 
-The exploratory notebooks are currently in biomass-handover.zip at the repository root. Download and unpack it to access notebooks 0–8.
+This folder contains the available numbered notebooks 0–22 and an additional early phase/amplitude test. See the [project README](../README.md) for setup, data requirements and known limitations. Run from a fresh kernel after preparing the CSVs and configuring paths. Saved outputs were removed.
