@@ -19,13 +19,13 @@ The first test uses an ideal synthetic scatterer; the automated tests create tin
 
 ## Find future acquisitions
 
-The catalogue can be searched without first downloading all rasters. Replace the example bounds and dates as needed. Bounds are west, south, east, north in longitude/latitude; both dates are inclusive.
+The catalogue can be searched without first downloading all rasters. The coordinates below are an example near Lope; replace the bounds and dates for another area. Bounds are west, south, east, north in longitude/latitude; both dates are inclusive.
 
 ```bash
 python biomass_pipeline.py search \
   --bbox 11.8 -0.7 12.0 -0.5 \
   --start 2025-12-12 --end 2025-12-31 \
-  --out lope-search.csv
+  --out search.csv
 ```
 
 This writes product IDs, stack IDs, cycles and asset links to a new CSV and prints the stack IDs found. Search pagination is automatic; if the page limit is reached, the program reports an incomplete search and exits with an error status. Increase `--max-pages` and choose a new output file. Check the selected stack's coverage, metadata and completeness; a catalogue result does not itself prove that a stack is suitable or complete. Lope is a reference/test location, not a restriction on the tool.
@@ -34,7 +34,7 @@ Inspect a stack without downloading assets (replace the placeholder with a stack
 
 ```bash
 python biomass_pipeline.py inspect --source stream \
-  --manifest lope-search.csv --stack-id 'PASTE_STACK_ID_HERE'
+  --manifest search.csv --stack-id 'PASTE_STACK_ID_HERE'
 ```
 
 This checks whether links are listed, **not** whether your account can access them. MAAP access, product availability and distribution terms are controlled by ESA; do not assume all assets are public.
@@ -56,7 +56,7 @@ python biomass_pipeline.py run \
 
 The command creates `profile.csv`, `profile.png` and `report.json` in a **new** output directory. It will not overwrite an existing directory. The pixel is row then column, zero-based. Alternatively use `--lonlat LONGITUDE LATITUDE`, if the image has usable ground control points or an affine coordinate system. The default is HH polarisation; use `--polarisation HV`, `VH` or `VV` as needed. A 7×7 window estimates the Capon covariance; `--window`, `--loading` and the height-grid options can be adjusted. Phase is assumed to be radians unless `--phase-units degrees` is specified.
 
-The original local inventories have machine-specific paths; `--data-root` finds files under each product-ID folder. The recovered Lope inventory is `data/lope_validation_inventory_original.csv`, but its corresponding local folder has only cycles 2, 3 and 4. Restore or retrieve cycles 1, 5, 6 and 7 for the full saved stack. The program stops on missing assets by default; `--allow-incomplete` explicitly permits a diagnostic with the available acquisitions and records omissions. Results from three cycles are not equivalent to a full stack.
+The original local inventories have machine-specific paths; `--data-root` finds files under each product-ID folder. The program stops on missing assets by default; `--allow-incomplete` explicitly permits a diagnostic with the available acquisitions and records omissions. A partial stack is not equivalent to a full stack. The [data guide](data/README.md) covers the historical inventories, including Lope.
 
 ## Optional remote access
 
@@ -68,8 +68,8 @@ Obtain a **temporary access token** through ESA MAAP's current account procedure
 read -r -s MAAP_ACCESS_TOKEN
 export MAAP_ACCESS_TOKEN
 python biomass_pipeline.py run --source stream \
-  --manifest lope-search.csv --stack-id 'PASTE_STACK_ID_HERE' \
-  --lonlat 11.932547 -0.584768 --out results/lope-example
+  --manifest search.csv --stack-id 'PASTE_STACK_ID_HERE' \
+  --lonlat 11.932547 -0.584768 --out results/point-example
 unset MAAP_ACCESS_TOKEN
 ```
 
@@ -85,4 +85,4 @@ Append `--reference-raster '/path/to/LVIS_RH98.tif'` to a `run` command. If the 
 - Equal image dimensions and shared stack IDs alone do not prove coregistration, compatible phase conventions, temporal stability or correct geometry. Verify the source products and processing assumptions. The code checks some metadata, but cannot establish completeness from a partial catalogue query.
 - The profile is relative to the phase/wavenumber conventions in the source products; a peak is a hypothesis, not automatically ground-referenced canopy height. Normalised beamforming and Capon spectra can disagree, and peaks at the edge of the selected height range are especially inconclusive. The sample location, acquisition configuration, processing settings and terrain all matter.
 - In local tests, the recovered seven-product Top Batch produced a profile and the available three-product Lope subset produced a labelled diagnostic with an LVIS sample. These are execution checks, not validation. Full Lope processing, authenticated streaming, and independent validation remain to be completed.
-- A worthwhile next phase is to verify image/LUT geolocation against official product geometry, recover the full Lope stack, test multiple co-located points against suitable LVIS measurements, quantify uncertainty and spatial resolution, then extend the workflow to batches or maps. Only after those checks should height or biomass modelling be treated as a result.
+- A worthwhile next phase is to verify image/LUT geolocation against official product geometry, test multiple co-located points against suitable reference measurements, quantify uncertainty and spatial resolution, then extend the workflow to batches or maps. Lope is one possible test site. Only after those checks should height or biomass modelling be treated as a result.
