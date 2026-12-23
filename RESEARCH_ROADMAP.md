@@ -4,7 +4,7 @@
 
 I began this work to investigate whether ESA BIOMASS P-band radar can provide useful information about forest structure. The immediate question is: **can measurements from a BIOMASS acquisition stack improve estimates of forest height beyond simple baselines when checked against independent reference data?**
 
-That is a step towards wider forest monitoring and possible future investigation of changes or activity beneath canopy. The present work does not demonstrate a validated height map, biomass product or human-activity detector. A successful next phase would make the analysis reproducible, test its assumptions and identify where the signal does—and does not—transfer to new locations.
+That is a step towards wider forest monitoring and possible future investigation of changes or activity beneath canopy. The present work does not demonstrate a validated height map, biomass product or human-activity detector. A successful next phase would make the analysis reproducible, test its assumptions and identify where the signal does and does not transfer to new locations.
 
 Start with the [project README](README.md), [first-run example](examples/README.md) and [pipeline guide](PIPELINE_GUIDE.md). The [handover report](docs/Handover%20Report.pdf) gives the evidence and limitations behind the original work.
 
