@@ -1,0 +1,62 @@
+name: One-time archive history cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Verify and replace the archive in main history
+        shell: bash
+        env:
+          FILTER_BRANCH_SQUELCH_WARNING: '1'
+          EXPECTED_PARENT: '60e55baec28cfb1c947427a056e45be392e533fa'
+        run: |
+          set -euo pipefail
+          old_head="$(git rev-parse HEAD)"
+          if [[ "$(git rev-parse "$old_head^")" != "$EXPECTED_PARENT" ]]; then
+            echo 'The branch changed; stopping without updating GitHub.'
+            exit 1
+          fi
+          heads="$(git ls-remote --heads origin)"
+          if [[ "$heads" != "$old_head"$'\trefs/heads/main' ]]; then
+            echo 'The remote branches changed; stopping without updating GitHub.'
+            exit 1
+          fi
+          if [[ -n "$(git ls-remote --tags origin)" ]]; then
+            echo 'Tags are present; stopping for review.'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          import zipfile
+          with zipfile.ZipFile('biomass-handover.zip') as archive:
+              script = archive.read('biomass-handover/scripts/legacy_biomass_api.py')
+          email = re.compile(rb'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+          if b'YOUR_MAAP_USERNAME' not in script or email.search(script):
+              raise SystemExit('The current archive is not the expected cleaned version.')
+          PY
+          old_tree="$(git rev-parse "$old_head^{tree}")"
+          old_count="$(git rev-list --count "$old_head")"
+          export BIOMASS_CLEAN_BLOB="$(git rev-parse "$old_head:biomass-handover.zip")"
+          git filter-branch --force --index-filter \
+            'if git ls-files --error-unmatch -- biomass-handover.zip >/dev/null 2>&1; then git update-index --add --cacheinfo "100644,$BIOMASS_CLEAN_BLOB,biomass-handover.zip"; fi' \
+            -- refs/heads/main
+          new_head="$(git rev-parse refs/heads/main)"
+          test "$(git rev-parse "$new_head^{tree}")" = "$old_tree"
+          test "$(git rev-list --count "$new_head")" = "$old_count"
+          while IFS= read -r commit; do
+            if archive_blob="$(git rev-parse "$commit:biomass-handover.zip" 2>/dev/null)"; then
+              test "$archive_blob" = "$BIOMASS_CLEAN_BLOB"
+            fi
+          done < <(git rev-list "$new_head")
+          echo 'Validated current files, commit count and every reachable archive version.'
+          git push --force-with-lease="refs/heads/main:$old_head" origin refs/heads/main:refs/heads/main
