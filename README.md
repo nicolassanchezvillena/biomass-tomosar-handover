@@ -1,5 +1,7 @@
 # BIOMASS TomoSAR: research handover
 
+**New:** The [single-file TomoSAR pipeline](biomass_pipeline.py) can search the MAAP catalogue and explore profiles from local or remotely accessed data. Start with the [pipeline guide](PIPELINE_GUIDE.md) for setup, examples and scientific limitations.
+
 This is a **research-in-progress** handover of Nicolas's ESA BIOMASS P-band TomoSAR project. The [handover report](docs/Handover%20Report.pdf) describes the motivation, methods, results and scientific limitations. Jupyter notebooks remain the original working format.
 
 ## What is included
