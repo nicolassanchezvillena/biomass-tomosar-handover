@@ -8,6 +8,27 @@ That is a step towards wider forest monitoring and possible future investigation
 
 Start with the [project README](README.md), [first-run example](examples/README.md) and [pipeline guide](PIPELINE_GUIDE.md). The [handover report](docs/Handover%20Report.pdf) gives the evidence and limitations behind the original work.
 
+## The forest, the measurements and the model
+
+There is a real landscape, but its terrain, canopy and biomass are not observed perfectly. Each measurement is influenced by the instrument, observation geometry, processing, location, date and spatial footprint. A digital terrain model (DTM) is itself an estimate of ground elevation, not the ground surface. Canopy height above ground and forest biomass are different quantities again.
+
+Lope is the **location**; AfriSAR LVIS and ESA BIOMASS are different measurement systems. At Lope, the comparison in this project is approximately:
+
+```text
+Forest in 2016 → LVIS measurement → estimated ground and RH98/RH100 values
+Forest in 2025 → BIOMASS radar measurement → features → prediction of an LVIS value
+```
+
+LiDAR and radar respond to different aspects of a forest. The selected LVIS product contains processed ground and canopy metrics; BIOMASS provides radar amplitude, phase and acquisition geometry from which a scattering profile or other features can be calculated. A radar peak is not automatically a physical canopy top or ground surface. A BIOMASS lookup-table terrain/geometry value is also a product estimate, not an independent measurement of ground truth.
+
+Consequently, training against LVIS teaches a model to predict an **LVIS-derived target**, subject to its errors, rather than giving direct access to the unknown physical truth. Even good agreement with LVIS does not by itself establish unbiased real-world height, terrain elevation or biomass. Conversely, disagreement may reflect imperfect geolocation, different spatial support, instrument responses, changes between 2016 and 2025, or weaknesses in the model; it does not identify the cause on its own.
+
+Think of each measurement as having its own response and uncertainty. Some effects resemble a spatial averaging kernel, while others are systematic biases or vary with forest type, terrain and time; they need not be a single fixed filter. Without suitable independent information, more than one real landscape or measurement error can explain the same observations.
+
+To make the connection more defensible, define the physical quantity being estimated; check spatial alignment, vertical datums and comparable footprints; record dates and measurement quality; and compare with suitable independent references, such as field or airborne measurements where available. Evaluate on locations or sites kept separate from calibration, and report uncertainty in both references and predictions. These steps can reduce ambiguity, but uncertainty estimates and agreement between sensors do not by themselves prove ground truth. See [the report's discussion of LVIS and mapping](docs/Handover%20Report.pdf#page=13).
+
+
+
 ## Why the Lope case is valuable
 
 Lope, Gabon, was selected as a **forest test and reference site**, not as the only place the project can work. It combines:
