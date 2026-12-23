@@ -24,6 +24,10 @@ I tested the local workflow on a seven-acquisition exploratory stack. Authentica
 
 **The profiles are exploratory, not validated forest-height or biomass estimates.** The mapping between image pixels and geometry is approximate and needs checking. The code does not yet produce a validated height map or general-purpose biomass model.
 
+## Where to go next
+
+The [research roadmap](RESEARCH_ROADMAP.md) explains why Lope is useful, why new acquisitions and reference sites matter, and the next steps for making the work more reliable and transferable.
+
 ## Find the earlier research
 
 The [research archive](ARCHIVE.md) explains the original notebooks, saved tables, report and older handover ZIPs. The [handover report](docs/Handover%20Report.pdf) gives the wider research context. Existing notebook and data paths have been retained so that earlier work and links are not needlessly broken.
