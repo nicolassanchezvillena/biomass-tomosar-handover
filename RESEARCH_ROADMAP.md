@@ -8,6 +8,8 @@ That is a step towards wider forest monitoring and possible future investigation
 
 Start with the [project README](README.md), [first-run example](examples/README.md) and [pipeline guide](PIPELINE_GUIDE.md). The [handover report](docs/Handover%20Report.pdf) gives the evidence and limitations behind the original work.
 
+For the longer-term biomass objective, see [biomass and regional estimates](BIOMASS_ESTIMATION.md): it explains bias and variation at scale, gaps between sampled ground locations, and separation of ground and forest signals.
+
 ## The forest, the measurements and the model
 
 There is a real landscape, but its terrain, canopy and biomass are not observed perfectly. Each measurement is influenced by the instrument, observation geometry, processing, location, date and spatial footprint. A digital terrain model (DTM) is itself an estimate of ground elevation, not the ground surface. Canopy height above ground and forest biomass are different quantities again.
