@@ -26,7 +26,7 @@ I tested the local workflow on a seven-acquisition exploratory stack. Authentica
 
 ## Where to go next
 
-The [research roadmap](RESEARCH_ROADMAP.md) explains why Lope is useful, why new acquisitions and reference sites matter, and the next steps for making the work more reliable and transferable.
+The [research roadmap](RESEARCH_ROADMAP.md) explains why Lope is useful, why new acquisitions and reference sites matter, and the next steps for making the work more reliable and transferable. [Biomass and regional estimates](BIOMASS_ESTIMATION.md) explains the longer-term goal, the effects of bias and variation at scale, and the challenge of separating forest and ground signals.
 
 ## Find the earlier research
 
